@@ -1,0 +1,13 @@
+services:
+  toolgap-ai:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - TOOLGAP_PROVIDER=deterministic
+      - TOOLGAP_DATA_DIR=/app/.toolgap
+    volumes:
+      - toolgap-data:/app/.toolgap
+
+volumes:
+  toolgap-data:
