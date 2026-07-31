@@ -1,28 +1,19 @@
 .PHONY: install test cov lint typecheck run demo docker-up docker-down
 
-install:
-	pip install -e ".[dev]"
+install: pip install -e ".[dev]"
 
-test:
-	pytest
+test: pytest
 
-cov:
-	pytest --cov=toolgap_ai
+cov: pytest --cov=toolgap_ai
 
-lint:
-	ruff check .
+lint: ruff check .
 
-typecheck:
-	mypy src
+typecheck: mypy src
 
-run:
-	uvicorn toolgap_ai.api.app:app --reload
+run: uvicorn toolgap_ai.api.app:app --reload
 
-demo:
-	toolgap demo
+demo: toolgap demo
 
-docker-up:
-	docker compose up --build
+docker-up: docker compose up --build
 
-docker-down:
-	docker compose down
+docker-down: docker compose down
